@@ -1,0 +1,24 @@
+# Query: assets/images/pngs/csv.png
+# ContextLines: 1
+
+4 results - 4 files
+
+src\app\components\views\master\policy-management\enrollment\enrollment-list\enrollment-list.component.html:
+  88  <div class="d-flex justify-content-end gap-2 m-1">
+  89:   <img src="assets/images/icons/csv.svg" alt="" (click)="exportAsCSV()" />
+  90    <img
+
+src\app\components\views\master\policy-management\policy\policy-list\policy-list.component.html:
+  90  <div class="d-flex justify-content-end gap-2 m-1">
+  91:   <img src="assets/images/icons/csv.svg" alt="" (click)="exportAsCSV()" />
+  92    <img
+
+src\app\components\views\master\policy-management\product\product-list\product-list.component.html:
+  98    <div class="d-flex align-items-center">
+  99:     <img src="assets/images/icons/csv.svg" alt="" (click)="exportAsCSV()" />
+  100      <img
+
+src\app\components\views\master\policy-management\project\project-list\project-list.component.html:
+  89  <div class="d-flex justify-content-end gap-2 m-1">
+  90:   <img src="assets/images/icons/csv.svg" alt="" (click)="exportAsCSV()" />
+  91    <img

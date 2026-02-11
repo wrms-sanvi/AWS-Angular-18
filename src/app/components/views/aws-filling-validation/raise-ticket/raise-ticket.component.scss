@@ -1,0 +1,60 @@
+// Nav tabs styling similar to the image
+.page-margin {
+  background-color: #fbfdff;
+  padding: 5px;
+  border-radius: 5px;
+}
+.nav-tabs-wrapper {
+  border-bottom: 1px solid #dee2e6;
+  padding: 1px;
+  .nav-tabs {
+    display: flex;
+    border-bottom: none;
+    gap: 0;
+
+    .nav-item {
+      margin-bottom: 0;
+
+      .nav-link {
+        border: 0.1px solid #dee2e6;
+        border-bottom: 3px solid transparent;
+        padding: 0.5rem 1rem;
+        color: #495057;
+        background-color: #f0f5fa;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-right: 0;
+
+        &:hover {
+          color: #0d6efd;
+          background-color: #e9ecef;
+        }
+
+        &.active {
+          color: #fff;
+          background-color: #1e3a5f;
+          border-bottom-color: #1e3a5f;
+          border-bottom-left-radius: 0;
+          border-bottom-right-radius: 0;
+          &:hover {
+            background-color: #1e3a5f;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}
+
+.tableHeadTab {
+  margin-bottom: 0.3rem;
+}
+
+.dataTab {
+  margin: 0.2rem 0;
+}
+
+.data-content {
+  margin-top: 0.5rem;
+}

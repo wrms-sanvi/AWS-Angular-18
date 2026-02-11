@@ -1,0 +1,13 @@
+<app-collapse-wrapper #accordionCollapseWrapper>
+  <filter-form
+    #dynamicForm
+    [dynamicFields]="filterFields()"
+    (formSubmit)="onFormSubmit($event)"
+    [buttonName]="submit_button()"
+    (controlValueChange)="onFilterChange($event)"
+  ></filter-form>
+</app-collapse-wrapper>
+@if (state().windData?.length > 0) {
+  <app-advanced-grid [rowData]="state().windData" [config]="gridConfig()">
+  </app-advanced-grid>
+}

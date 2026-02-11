@@ -1,0 +1,21 @@
+name: Angular CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.17.1' # Or your desired Node.js version
+
+      - name: Deploy to Ubuntu Server
+        run: sh /home/ubuntu/secusense_build_deploy.sh

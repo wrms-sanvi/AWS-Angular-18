@@ -1,0 +1,37 @@
+<!-- <div class="advanced-grid-container">
+  <div class="grid-toolbar" *ngIf="config.features?.showToolbar">
+    <div class="toolbar-left">
+      <div class="search-container" *ngIf="config.features?.enableSearch">
+        <input 
+          type="text" 
+          class="search-input"
+          placeholder="Search..."
+          [ngModel]="searchText"
+          (input)="onSearchChange($event)">
+        <button class="clear-search-btn" *ngIf="searchText" (click)="clearSearch()">×</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <div class="export-buttons" *ngIf="config.features?.enableExport">
+        <button class="toolbar-btn" (click)="exportToCsv()">Export CSV</button>
+      </div>
+    </div>
+  </div>
+
+<div class="grid-wrapper" [style.height]="config.height || '500px'">
+    <ag-grid-angular
+      #agGrid
+      style="width: 100%; height: 100%;"
+      class="ag-theme-alpine"
+      [rowData]="rowData"
+      [gridOptions]="gridOptions"
+      (gridReady)="onGridReadyEvent($event)"
+      (selectionChanged)="onSelectionChangedEvent($event)"
+      (cellClicked)="cellClicked.emit($event)"
+      (rowDoubleClicked)="rowDoubleClicked.emit($event)"
+      (filterChanged)="filterChanged.emit($event)"
+      (sortChanged)="sortChanged.emit($event)"
+    >
+    </ag-grid-angular>
+  </div>
+</div> -->

@@ -1,0 +1,64 @@
+<!-- src/app/shared/components/image-annotator/image-annotator.component.html -->
+<div class="bbox-detail-container">
+  @if (hasImage()) {
+  <div class="image-with-toggles">
+    <div class="image-viewport">
+      <div class="image-content" [ngStyle]="getTransformStyle()" (mousedown)="onMouseDown($event)"
+        (mousemove)="onMouseMove($event)" (mouseup)="onMouseUp()" (mouseleave)="onMouseUp()" (wheel)="onWheel($event)">
+        <img [src]="imageDataContent().image_url" class="detail-image" />
+
+        <!-- AI-detected bounding boxes (blue) -->
+        @if (showAiBbox()) {
+        <app-bbox-overlay [coordinates]="imageDataContent().coordinates_ai" [imgWidth]="imageDataContent().img_width"
+          [imgHeight]="imageDataContent().img_height" bboxClass="bbox-rect-ai" />
+        }
+
+        <!-- Manual/ground-truth bounding boxes (red) -->
+        @if (showManualBbox()) {
+        <app-bbox-overlay [coordinates]="imageDataContent().coordinates" [imgWidth]="imageDataContent().img_width"
+          [imgHeight]="imageDataContent().img_height" bboxClass="bbox-rect-manual" />
+        }
+      </div>
+    </div>
+
+    <!-- Toggle Checkboxes & Filters -->
+    <div class="bbox-toggles">
+      <label class="toggle-item">
+        <input type="checkbox" [checked]="showAiBbox()" (change)="toggleAiBbox()" />
+        <span class="toggle-label d-flex align-items-center gap-1">AI Detections <span
+            class="color-box bbox-rect-ai"></span></span>
+        <span class="count-badge">{{
+          imageDataContent()?.coordinates_ai?.length || 0
+          }}</span>
+      </label>
+      <label class="toggle-item">
+        <input type="checkbox" [checked]="showManualBbox()" (change)="toggleManualBbox()" />
+        <span class="toggle-label d-flex align-items-center gap-1">Manual Annotations <span
+            class="color-box bbox-rect-manual"></span></span>
+        <span class="count-badge">{{
+          imageDataContent()?.coordinates?.length || 0
+          }}</span>
+      </label>
+      <ng-select [items]="confidenceList()" bindLabel="label" bindValue="value" placeholder="Select Confidence"
+        (change)="onConfidenceChange($event)" />
+      @if (showControls()) {
+      <div class="controls">
+        <button class="btn btn-primary" (click)="zoomIn()">
+          Zoom In +
+        </button>
+        <button class="btn btn-primary" (click)="zoomOut()">
+          Zoom Out −
+        </button>
+        <button class="btn btn-secondary" (click)="resetZoom()">
+          Reset
+        </button>
+      </div>
+      }
+    </div>
+  </div>
+  } @else {
+  <div class="no-image-box">
+    <p>No image available</p>
+  </div>
+  }
+</div>

@@ -1,0 +1,76 @@
+.header-link-icon {
+  height: 25px;
+  width: 25px;
+  color: #5f6e7d;
+  font-weight: 700;
+}
+
+#sidebar {
+  //background-color: white !important;
+  color: #61748f !important;
+}
+// .app-sidebar {
+//   &:hover {
+//     html[data-toggled="icon-overlay-close"] & {
+//       transform: translateX(0) !important;
+//       width: 250px !important;
+//     }
+//   }
+// }
+.brand-logo {
+  opacity: 1;
+
+  html[data-toggled="close"] & {
+    opacity: 0;
+  }
+
+  html[data-toggled="icon-overlay-close"] & {
+    opacity: 1;
+  }
+}
+
+// html[data-toggled="icon-overlay-close"] .app-sidebar:hover {
+//   .side-menu__label {
+//     opacity: 1;
+//     visibility: visible;
+//   }
+
+//   .main-menu {
+//     width: 250px;
+//   }
+//   .mt-12 {
+//     display: block;
+//     text-align: center;
+//     opacity: 1;
+//     transition: opacity 0.3s;
+//   }
+// }
+
+// Optional: Style the logo image for better appearance
+.mt-12 img {
+  max-width: 140px;
+  margin: 14px auto 0 auto;
+  display: block;
+  transition: max-width 0.5s;
+  margin-inline-end: 1rem;
+  padding-inline-end: 1.3rem;
+}
+html[data-toggled="close"] .app-sidebar .mt-12 {
+  opacity: 1;
+  pointer-events: auto;
+  transition: ease-in-out 0.5s;
+}
+
+// Show logo on hover ONLY when sidebar is collapsed
+// html[data-toggled="icon-overlay-close"] .app-sidebar:hover .mt-12 {
+//   opacity: 1;
+//   pointer-events: auto;
+//   transition: ease-in-out 0.5s;
+// }
+
+// Hide logo when sidebar is collapsed and NOT hovered
+// html[data-toggled="icon-overlay-close"] .app-sidebar:not(:hover) .mt-12 {
+//   opacity: 0;
+//   pointer-events: none;
+//   transition: ease-in-out 0.5s;
+// }

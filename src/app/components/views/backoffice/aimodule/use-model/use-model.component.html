@@ -1,0 +1,16 @@
+<app-collapse-wrapper>
+  <filter-form #dynamicForm [dynamicFields]="filterFields()" (formSubmit)="onFormSubmit($event)"
+    [buttonName]="submit_button()" (controlValueChange)="onFilterChange($event)"></filter-form>
+</app-collapse-wrapper>
+@if (state().modelImageList?.length > 0) {
+<app-advanced-grid [rowData]="state().modelImageList" [config]="gridConfig()"
+  (selectionChanged)="onGridSelection($event)">
+</app-advanced-grid>
+}
+@if (state().selectedImage.length > 0) {
+<div class="d-flex justify-content-center mt-2 mb-2 cursor-pointer gap-2">
+  <button class="btn reusable-btn cursor-pointer  mt-2" (click)="openSaveModelDialog('form')">
+    Save
+  </button>
+</div>
+}

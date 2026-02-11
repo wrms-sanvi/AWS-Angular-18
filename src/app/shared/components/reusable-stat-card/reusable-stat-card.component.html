@@ -1,0 +1,39 @@
+<div class="stat-card">
+  <div class="header">
+    <h5 class="title">{{ config().title }}</h5>
+    <img [src]="config().icon" alt="icon" class="icon" />
+  </div>
+
+  <div class="body">
+    <div class="chart-area">
+      <app-reusable-chart
+        [config]="chartConfig()"
+        [style]="{ height: '120px', width: '120px' }"
+        (chartEvent)="onChartEvent($event)"
+      ></app-reusable-chart>
+    </div>
+
+    <div class="details">
+      @for (item of config().chartData; track item.name; let isLast = $last) {
+      <div class="detail-item">
+        <span [ngStyle]="{ color: item.color }" class="detail-value">
+          {{ item.value }}
+
+          @if (!isLast) {
+          <span class="detail-separator">/</span>
+          }
+        </span>
+      </div>
+      }
+    </div>
+  </div>
+
+  <div class="footer-legend" [ngClass]="legendClass()">
+    @for (item of config().chartData; track item.name) {
+    <div class="legend-item" [ngStyle]="{ color: item.color }">
+      <span class="dot" [ngStyle]="{ 'background-color': item.color }"></span>
+      {{ item.name }}
+    </div>
+    }
+  </div>
+</div>

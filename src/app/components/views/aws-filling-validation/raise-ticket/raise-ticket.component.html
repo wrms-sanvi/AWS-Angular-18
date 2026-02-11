@@ -1,0 +1,86 @@
+<app-collapse-wrapper #accordionCollapseWrapper>
+  <filter-form
+    #dynamicForm
+    [dynamicFields]="filterFields()"
+    (formSubmit)="onFormSubmit($event)"
+    [buttonName]="submit_button()"
+    (controlValueChange)="onFilterChange($event)"
+  ></filter-form>
+</app-collapse-wrapper>
+@if (rowData().length >= 0) {
+  <div class="page-margin mt-2" id="">
+    <!-- Report Type Tabs (Min Temp, Max Temp, Rain, etc.) -->
+    <div class="tableHeadTab">
+      @if (tabList().length > 0) {
+        <div class="nav-tabs-wrapper">
+          <ul class="nav nav-tabs" role="tablist">
+            @for (tab of tabList(); let i = $index; track tab.title) {
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  [ngClass]="{ active: i === activeTabIndex() }"
+                  (click)="selectReportType(tab.key, i)"
+                  type="button"
+                  role="tab"
+                >
+                  {{ tab.title }}
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <!-- Data Type Buttons (Day Data / Point Data) -->
+    @if (tabList().length > 0) {
+      <div class="dataTab">
+        <div class="nav-tabs-wrapper mt-1">
+          <ul class="nav nav-tabs" role="tablist">
+            @for (
+              dataType of dataTypeButtons();
+              let i = $index;
+              track dataType
+            ) {
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  [ngClass]="{ active: i === activeDataTypeIndex() }"
+                  (click)="selectDataType(i === 0 ? 'day' : 'point', i)"
+                  type="button"
+                  role="tab"
+                >
+                  {{ dataType }}
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+      @if (rowData().length > 0) {
+        <!-- Data Grid Section -->
+        <div class="data-content">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="custom-grid-wrapper ag-theme-alpine">
+                @if (rowData().length > 0) {
+                  <app-advanced-grid
+                    [config]="gridConfig()"
+                    [rowData]="rowData()"
+                  ></app-advanced-grid>
+                }
+
+                <!-- No Data Message -->
+                @if (rowData().length === 0 && tabList().length > 0) {
+                  <div class="alert alert-info mt-3">
+                    Please select a report type and data type to view data.
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+}

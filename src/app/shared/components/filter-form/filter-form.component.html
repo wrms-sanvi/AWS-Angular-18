@@ -1,0 +1,313 @@
+<form
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  novalidate
+  class="d-flex align-items-start flex-wrap filter-bar pt-3 bg-white rounded row"
+  style="margin: auto"
+>
+  @for (field of effectiveFields; track field.name) {
+  <div
+    [ngClass]="field?.class ? field?.class : containerClass"
+    class="d-flex flex-column position-relative mb-3"
+    id="qmMulticontainer"
+  >
+    <label [for]="field.name" class="filter_name">
+      {{ field.label }}
+      @if (field.required) {
+      <span class="text-danger ms-1" aria-label="Required">*</span>
+      }
+    </label>
+
+    <!-- ✅ Search Select Field - Uses dedicated component -->
+    @if (field.type === 'search-select') {
+    <app-search-select-field
+      [control]="getFormControl(field.name)"
+      [fieldName]="field.name"
+      [searchFn]="field.searchFn!"
+      [placeholder]="field.placeholder ?? 'Search ' + field.label"
+      [required]="field.required ?? false"
+      [bindLabel]="field?.bindLabel ?? 'name'"
+    ></app-search-select-field>
+    }
+
+    <!-- ✅ Regular Select / Cascading Select - Uses dedicated component -->
+
+    @else if (field.type === 'select') {
+    <!-- <div class="d-flex align-items-center gap-2"> -->
+
+    <app-cascading-select-field
+      [control]="getFormControl(field.name)"
+      [fieldName]="field.name"
+      [options]="field.options || []"
+      [placeholder]="field.placeholder ?? 'Select ' + field.label"
+      [multiple]="field.multiple ?? false"
+      [required]="field.required ?? false"
+      [isOpen]="field.isOpen"
+      [bindLabel]="field?.bindLabel ?? 'name'"
+    ></app-cascading-select-field>
+
+    <!-- </div> -->
+    } @if(field.optional === true){
+    <div><span class="optional-label">OR</span></div>
+    }
+    <!-- Text field -->
+    @else if (field.type === 'text') {
+    <input
+      type="text"
+      class="form-control"
+      [formControlName]="field.name"
+      [id]="field.name"
+      [placeholder]="field.placeholder ?? 'Enter ' + field.label"
+      [attr.aria-required]="field.required"
+      [required]="field.required ?? false"
+      [class.disabled-field]="field.disabled"
+      [appInputFormat]="field.inputFormatting ?? null"
+    />
+    }
+
+    <!-- Password field -->
+    @else if (field.type === 'password') {
+    <div class="password-input-wrapper position-relative">
+      <input
+        [type]="passwordVisibility()[field.name] ? 'text' : 'password'"
+        class="form-control"
+        [formControlName]="field.name"
+        [id]="field.name"
+        [placeholder]="field.placeholder ?? 'Enter ' + field.label"
+        [attr.aria-required]="field.required"
+        [required]="field.required ?? false"
+        [class.disabled-field]="field.disabled"
+        autocomplete="new-password"
+      />
+      <button
+        type="button"
+        class="btn position-absolute password-toggle-btn"
+        (click)="togglePasswordVisibility(field.name)"
+        style="
+          right: 8px;
+          top: 50%;
+          transform: translateY(-50%);
+          border: none;
+          background: none;
+          padding: 4px;
+        "
+      >
+        <i class="material-icons">{{
+          passwordVisibility()[field.name] ? "visibility" : "visibility_off"
+        }}</i>
+      </button>
+    </div>
+    }
+
+    <!-- Number field -->
+    @else if (field.type === 'number') {
+    <input
+      type="number"
+      class="form-control"
+      [formControlName]="field.name"
+      [id]="field.name"
+      [placeholder]="field.placeholder ?? 'Enter ' + field.label"
+      [attr.aria-required]="field.required"
+      [required]="field.required ?? false"
+      [class.disabled-field]="field.disabled"
+      style="min-width: 160px; max-width: 215px"
+    />
+    }
+
+    <!-- Textarea -->
+    @else if (field.type === 'textarea') {
+    <textarea
+      class="form-control"
+      [formControlName]="field.name"
+      [id]="field.name"
+      [placeholder]="field.placeholder ?? 'Enter ' + field.label"
+      [attr.rows]="field.rows ?? 3"
+      [attr.aria-required]="field.required"
+      [class.disabled-field]="field.disabled"
+      [required]="field.required ?? false"
+      style="height: unset !important"
+    ></textarea>
+    }
+
+    <!-- Date field -->
+    @else if (field.type === 'date') {
+    <input
+      type="date"
+      class="form-control"
+      [formControlName]="field.name"
+      [id]="field.name"
+      [attr.aria-required]="field.required"
+      [class.disabled-field]="field.disabled"
+      [required]="field.required ?? false"
+      [min]="computeDateConstraint(field.minDate)"
+      [max]="computeDateConstraint(field.maxDate)"
+    />
+    }
+
+    <!-- Time field -->
+    @else if (field.type === 'time') {
+    <input
+      type="time"
+      class="form-control"
+      [formControlName]="field.name"
+      [id]="field.name"
+      [attr.aria-required]="field.required"
+      [class.disabled-field]="field.disabled"
+      [required]="field.required ?? false"
+    />
+    } @else if (field.type === 'datetime') {
+    <input
+      type="datetime-local"
+      class="form-control"
+      [formControlName]="field.name"
+      [id]="field.name"
+      [placeholder]="field.placeholder ?? 'Select Date & Time'"
+      [attr.aria-required]="field.required"
+      [step]="0"
+      [class.disabled-field]="field.disabled"
+      [required]="field.required ?? false"
+      [min]="computeDateConstraint(field.minDate)"
+      [max]="computeDateConstraint(field.maxDate)"
+    />
+    }
+
+    <!-- SPK Date picker -->
+    @else if (field.type === 'date-spk') {
+    <div class="form-group mb-0">
+      <div class="input-group">
+        <div class="input-group-text text-muted cursor-pointer calender-style">
+          <i class="ri-calendar-line"></i>
+        </div>
+        <spk-flatpickr
+          [formControlName]="field.name"
+          [id]="field.name"
+          [placeholder]="field.spkOptions?.placeholder || 'select'"
+          class="form-control bg-tr"
+          [mode]="field.spkOptions?.mode || 'range'"
+          [options]="field.spkOptions"
+          [attr.aria-required]="field.required"
+          [enableTime]="field.spkOptions?.enableTime || false"
+          [altInput]="field.spkOptions?.altInput || true"
+          [dateFormat]="field.spkOptions?.dateFormat || 'Y-m-d'"
+          [minDate]="field.spkOptions?.minDate || null"
+          [maxDate]="field.spkOptions?.maxDate || null"
+          [class.disabled-field]="field.disabled"
+          style="background-color: transparent !important"
+        ></spk-flatpickr>
+      </div>
+    </div>
+    }
+
+    <!-- Checkbox -->
+    @else if (field.type === 'checkbox') {
+    <div
+      class="form-check d-flex align-items-center gap-2"
+      style="min-width: 160px; max-width: fit-content"
+    >
+      <input
+        type="checkbox"
+        class="form-check-input"
+        [formControlName]="field.name"
+        [id]="field.name"
+        [attr.aria-required]="field.required"
+        [class.disabled-field]="field.disabled"
+        [required]="field.required ?? false"
+      />
+      <label
+        class="form-check-label mb-0"
+        [for]="field.name"
+        style="white-space: nowrap"
+      >
+        {{ field.checkboxLabel ?? field.label }}
+      </label>
+    </div>
+    }
+
+    <!-- Radio -->
+    @else if (field.type === 'radio') {
+    <div
+      style="
+        min-width: 160px;
+        max-width: fit-content;
+        display: flex;
+        align-items: center;
+        gap: 0px;
+      "
+    >
+      @for (option of field.options || []; track option.id) {
+      <div class="form-check form-check-inline">
+        <input
+          type="radio"
+          class="form-check-input"
+          [formControlName]="field.name"
+          [id]="field.name + '_' + option.id"
+          [value]="option.id"
+          [attr.aria-required]="field.required"
+          [class.disabled-field]="field.disabled"
+          [required]="field.required ?? false"
+        />
+        <label
+          class="form-check-label"
+          [for]="field.name + '_' + option.id"
+          style="margin-left: 0.15rem"
+        >
+          {{ option.name }}
+        </label>
+      </div>
+      }
+    </div>
+    }
+
+    <!-- File upload -->
+    @else if (field.type === 'file-upload') {
+    <app-file-upload
+      [accept]="field.accept || 'image/*'"
+      [multiple]="field.multiple ?? false"
+      [uploadText]="field.uploadText || 'Add Photo'"
+      [uploadMode]="field.uploadMode || 'image'"
+      (fileChange)="onFileSelected($event, field)"
+      [initialUrl]="getProfileUrl(field.name)"
+      [disabled]="field.disabled ?? false"
+    >
+    </app-file-upload>
+    }
+
+    <!-- Email field -->
+    @else if (field.type === 'email') {
+    <input
+      type="email"
+      class="form-control"
+      [formControlName]="field.name"
+      [id]="field.name"
+      [placeholder]="field.placeholder ?? ''"
+      [attr.aria-required]="field.required"
+      [required]="field.required ?? false"
+      [class.disabled-field]="field.disabled"
+    />
+    }
+
+    <!-- Validation error space -->
+    <div style="margin-top: 0px">
+      @if (hasError(field)) {
+      <span
+        class="text-danger"
+        style="font-size: 11px; position: absolute !important"
+      >
+        {{ getErrorMessage(field) }}
+      </span>
+      }
+    </div>
+  </div>
+  }
+
+  <!-- Submit button -->
+  <div
+    class="d-flex flex-column justify-content-start position-relative mb-3"
+    style="width: fit-content"
+    [ngClass]="btnClass ? btnClass : 'margin-top-custom'"
+  >
+    <button type="submit" class="btn reusable-btn" style="width: fit-content">
+      {{ buttonName }}
+    </button>
+  </div>
+</form>

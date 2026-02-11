@@ -1,0 +1,150 @@
+/* Page background (green -> blue -> green like screenshot) */
+.bg-login {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #7fe04f 0%, #0b4f93 45%, #7fe04f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card */
+.custom-card {
+  background: #ffffff;
+  border: 0;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(13, 23, 56, 0.12);
+  overflow: visible;
+}
+
+.custom-card .card-body {
+  padding: 2.5rem 2.5rem;
+}
+
+/* Title */
+p.h4 {
+  margin-top: 0.25rem;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+  color: #223247;
+}
+
+/* Input group styling - left square icon */
+.input-group {
+  align-items: stretch;
+  flex-wrap: nowrap !important;
+}
+
+.input-group-text {
+  background: #f4f6fb;
+  border: 1px solid #e6e9f2;
+  width: 46px;
+  min-width: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px 0 0 6px;
+  color: #6f42c1; /* purple icon color */
+  box-shadow: none;
+}
+
+/* Inputs that follow .input-group-text should not show a left border */
+.input-group > .form-control {
+  border: 1px solid #e6e9f2;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  padding: 9px 14px;
+  height: 42px;
+  box-shadow: none;
+  background: #fff;
+}
+
+/* When input is standalone (no left icon) keep normal border-radius */
+.input-group.no-icon > .form-control {
+  border-left: 1px solid #e6e9f2;
+  border-radius: 6px;
+}
+
+/* Password toggle button - small square on right */
+.input-group .btn {
+  background: #fff;
+  border: 1px solid #e6e9f2;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  min-width: 44px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon sizes inside spans/buttons */
+.input-group-text i,
+.input-group .btn i {
+  font-size: 16px;
+  color: #6f42c1;
+}
+.input-group {
+  input {
+    font-size: 0.95rem;
+  }
+}
+/* Label small spacing */
+.form-label {
+  font-size: 0.9rem;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+/* Error text */
+.text-danger {
+  min-height: 18px;
+  margin-bottom: 8px;
+}
+
+/* Login button (purple gradient) */
+.custom-btn {
+  background: linear-gradient(90deg, #5e2dd8 0%, #9b6cff 100%);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  box-shadow: 0 10px 20px rgba(99, 62, 236, 0.22);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+  width: 100%;
+  span {
+    font-size: 12px;
+  }
+}
+
+.custom-btn:active,
+.custom-btn:focus {
+  transform: translateY(1px);
+  box-shadow: 0 6px 14px rgba(99, 62, 236, 0.18);
+}
+
+/* small responsive tweak */
+@media (max-width: 576px) {
+  .col-xxl-4,
+  .col-xl-5,
+  .col-lg-5,
+  .col-md-6 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

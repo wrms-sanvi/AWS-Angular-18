@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'Diodrum ';
+    src: local('Diodrum  Regular'), local('Diodrum--Regular'),
+        url('DiodrumCyrillic-Regular.woff2') format('woff2'),
+        url('DiodrumCyrillic-Regular.woff') format('woff'),
+        url('DiodrumCyrillic-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }

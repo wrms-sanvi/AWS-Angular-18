@@ -1,0 +1,38 @@
+<div class="nav-tab-wrapper pt-1 rounded bg-white mb-3">
+  <ul
+    ngbNav
+    #nav="ngbNav"
+    [(activeId)]="active"
+    class="nav nav-tabs nav-justified custom-nav-tabs"
+    [ngClass]="customClass()"
+    [ngStyle]="customStyle() || {}"
+    [style.width]="customStyle()?.['width'] || 'auto'"
+  >
+    @for (tab of tabs(); track tab) {
+    <li [ngbNavItem]="tabs().indexOf(tab)">
+      <button
+        ngbNavLink
+        class="nav-link fw-semibold"
+        [ngClass]="{ 'active-tab': active() === tabs().indexOf(tab) }"
+        [ngStyle]="buttonStyle() ? { cssText: buttonStyle() } : {}"
+        [style.background]="buttonStyle()?.['background']"
+      >
+        {{ tab.title }}
+      </button>
+      <ng-template ngbNavContent>
+        @if (tab.component) {
+        <ng-container
+          *ngComponentOutlet="tab.component; inputs: getComponentInputs()"
+        ></ng-container>
+        } @else {
+        {{ tab.content || "" }}
+        }
+      </ng-template>
+    </li>
+    }
+  </ul>
+  <div
+    [ngbNavOutlet]="nav"
+    [ngClass]="paddingClass() ? paddingClass() : 'p-1'"
+  ></div>
+</div>

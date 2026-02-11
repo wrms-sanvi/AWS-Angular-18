@@ -1,0 +1,22 @@
+<app-collapse-wrapper #accordionCollapseWrapper>
+  <filter-form
+    #dynamicForm
+    [dynamicFields]="filterFields()"
+    (formSubmit)="onFormSubmit($event)"
+    [buttonName]="submit_button()"
+    (controlValueChange)="this.onFilterChange($event)"
+  ></filter-form>
+</app-collapse-wrapper>
+@if(state().reportData?.length > 0) {
+<app-advanced-grid [rowData]="state().reportData" [config]="gridConfig()">
+</app-advanced-grid>
+
+<div class="d-flex justify-content-center mt-2 mb-2 cursor-pointer gap-2">
+  <button class="btn reusable-btn cursor-pointer" (click)="acceptData()">
+    Accept Data
+  </button>
+  <button class="btn reusable-btn cursor-pointer" (click)="rejectData()">
+    Reject Data
+  </button>
+</div>
+}

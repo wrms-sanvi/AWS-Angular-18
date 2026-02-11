@@ -1,0 +1,45 @@
+@if(mode === 'range'){
+<input
+  type="text"
+  [placeholder]="placeholder"
+  [(ngModel)]="rangeValue"
+  mwlFlatpickr
+  class="  {{
+    class
+  }}  form-control border-0  flatpickr-input active input-padding"
+  [mode]="mode"
+  [inline]="inline"
+  [noCalendar]="noCalendar"
+  [altInput]="altInput"
+  [convertModelValue]="convertModelValue"
+  [enableTime]="enableTime"
+  [dateFormat]="dateFormat"
+  [minDate]="minDate"
+  [maxDate]="maxDate"
+  (input)="onInputChange($event)"
+  [options]="options ? options : flatpickrOptions"
+  style="background-color: transparent !important"
+  name="range"
+/>
+} @else if(mode === 'single' || mode === 'multiple'){
+<input
+  type="text"
+  [placeholder]="placeholder"
+  [(ngModel)]="value"
+  mwlFlatpickr
+  class="  {{
+    class
+  }}  form-control border-0  flatpickr-input active input-padding"
+  [mode]="mode"
+  [inline]="inline"
+  [noCalendar]="noCalendar"
+  [altInput]="altInput"
+  [convertModelValue]="convertModelValue"
+  [enableTime]="enableTime"
+  [dateFormat]="dateFormat"
+  [minDate]="minDate"
+  [maxDate]="maxDate"
+  (input)="onInputChange($event)"
+  style="background-color: transparent !important"
+/>
+}

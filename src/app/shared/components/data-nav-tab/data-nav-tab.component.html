@@ -1,0 +1,45 @@
+<div class="data-nav-tab-wrapper rounded bg-white mb-3">
+  @if (isLoading()) {
+  <div class="p-4 text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2">Loading {{ reportTitle() }} data...</p>
+  </div>
+  } @else if (reportData()) {
+  <ul
+    ngbNav
+    #nav="ngbNav"
+    [(activeId)]="activeTabIndex"
+    (activeIdChange)="onTabChange($event)"
+    class="nav nav-tabs nav-justified custom-nav-tabs"
+  >
+    @for (tab of tabs(); track tab.title; let i = $index) {
+    <li [ngbNavItem]="i">
+      <button
+        ngbNavLink
+        class="nav-link fw-semibold"
+        [ngClass]="{ 'active-tab': activeTabIndex() === i }"
+      >
+        {{ tab.title }}
+      </button>
+      <ng-template ngbNavContent>
+        <ng-container
+          [ngComponentOutlet]="tab.component"
+          [ngComponentOutletInputs]="{
+            reportData: reportData(),
+            reportType: reportType(),
+            reportTitle: reportTitle()
+          }"
+        ></ng-container>
+      </ng-template>
+    </li>
+    }
+  </ul>
+  <div [ngbNavOutlet]="nav" class="p-3"></div>
+  } @else {
+  <div class="alert alert-info m-0">
+    No data available for {{ reportTitle() }}
+  </div>
+  }
+</div>

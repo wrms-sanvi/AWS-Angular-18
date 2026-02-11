@@ -1,0 +1,40 @@
+.input-padding {
+  padding: 0.25rem 0.75rem !important;
+  height: 32px !important;
+  background-color: transparent !important;
+}
+::ng-deep {
+  .flatpickr-months,
+  .flatpickr-weekdays {
+    background-color: #d1e8ff !important;
+  }
+  span.flatpickr-weekday,
+  span.cur-month,
+  .numInput {
+    color: #1d4380 !important;
+    font-weight: 600 !important;
+  }
+  .flatpickr-day.today,
+  .flatpickr-day.selected,
+  .flatpickr-day.endRange,
+  .flatpickr-day.startRange {
+    background-color: #2c5dad !important;
+    &:hover {
+      background-color: #244d8f !important;
+    }
+  }
+  .flatpickr-day.inRange {
+    // &:hover {
+    //   background-color: #244d8f !important;
+    // }
+  }
+  .numInputWrapper {
+    .arrowUp,
+    .arrowDown {
+      &::after {
+        border-color: #2c5dad !important;
+        color: #2c5dad !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+small {
+  position: absolute !important;
+}
+
+::ng-deep .ng-select .ng-select-container {
+  border: 1.5px solid #5e9fc8 !important;
+  min-height: 32px !important;
+  height: unset !important;
+}
+
+.form-control {
+  border: 1.5px solid #5e9fc8 !important;
+  min-height: 32px !important;
+  height: 32px !important;
+
+  border-radius: 4px;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  // height: 32px !important;
+  // border: 1.5px solid #5e9fc8 !important;
+}
+.filter_name {
+  font-family: "Work Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1d4380;
+  text-align: left;
+}
+.reusable-btn {
+  margin-bottom: 0px;
+  background-color: #1d4380;
+  color: white;
+  // font-family: Work Sans;
+  font-size: 14px;
+  padding: 5px 22px;
+  border-radius: 5px;
+}
+
+::ng-deep .ng-select .ng-clear-wrapper {
+  cursor: pointer;
+
+  display: block !important;
+  position: relative;
+  width: 17px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+::ng-deep
+  .ng-dropdown-panel
+  .ng-dropdown-panel-items
+  .ng-option.ng-option-marked {
+  background-color: #ebf5ff !important;
+  color: #333 !important;
+}
+/* Style placeholder text in ng-select */
+::ng-deep .custom-placeholder-style .ng-placeholder {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
+/* For multi-select ng-select - keep fixed height, scroll if content overflows */
+
+// overflow-x: scroll;
+
+// /* Style selected items container to limit height and enable scroll */
+// ::ng-deep .ng-select.ng-select-multiple .ng-select-container .ng-value-container {
+//     flex-wrap: nowrap !important;
+// }
+// Add to your filter-form.component.scss
+
+// Disabled field styles
+.disabled-field {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+  background-color: #f8f9fa !important;
+  border-color: #e9ecef !important;
+  pointer-events: none;
+
+  &:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+// Disabled label styles
+.disabled-label {
+  color: #6c757d !important;
+  opacity: 0.7;
+}
+
+// Form control disabled styles
+.form-control:disabled,
+.form-control.disabled-field {
+  background-color: #f8f9fa;
+  border-color: #e9ecef;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+// Ng-select disabled styles
+.ng-select.disabled-field {
+  pointer-events: none;
+
+  .ng-select-container {
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Password toggle button disabled
+.password-toggle-btn {
+  display: flex;
+  color: #5f5f83;
+
+  i {
+    font-size: 18px;
+  }
+}
+.password-toggle-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+// Checkbox and radio disabled styles
+.form-check.disabled-field {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+
+  .form-check-input:disabled {
+    opacity: 0.5;
+  }
+}
+
+// Textarea disabled
+textarea.disabled-field {
+  background-color: #f8f9fa;
+  border-color: #e9ecef;
+  opacity: 0.6;
+  cursor: not-allowed;
+  resize: none;
+}
+
+.file-mb-1 {
+  margin-bottom: 4px !important;
+}
+.disabled-field {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+  background-color: #f8f9fa !important;
+  //  border-color: #e9ecef !important;
+  border: 1.5px solid #5e9fc8 !important;
+  pointer-events: none;
+}
+.margin-top-custom {
+  margin-top: 30px;
+}
+.optional-label {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #6c757d;
+  position: absolute;
+  top: 60%;
+  right: -4%;
+}

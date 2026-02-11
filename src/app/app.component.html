@@ -1,0 +1,8 @@
+<div *ngIf="loaderService.isLoading$ | async">
+  <div id="global-loader">
+    <!-- <img src="../assets/images/brand/wrms_logo.png" alt="wrms" height="50px" width="50px" class="loader-img"> -->
+    <img src="./assets/images/wrms/loader.svg" alt="WRMS" class="loader-img" />
+  </div>
+</div>
+
+<router-outlet></router-outlet>

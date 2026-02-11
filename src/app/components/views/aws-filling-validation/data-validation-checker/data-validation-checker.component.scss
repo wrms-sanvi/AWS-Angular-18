@@ -1,0 +1,39 @@
+::ng-deep {
+  .ag-header {
+    min-height: 29px !important;
+    height: 29px !important;
+    align-content: start;
+  }
+  .ag-header-cell-label {
+    height: 28px !important;
+  }
+  .ag-header-cell-resize {
+    align-items: center;
+    cursor: ew-resize;
+    display: flex;
+    height: 6%;
+    position: absolute;
+    top: 13px;
+    width: 8px;
+    z-index: 2;
+  }
+  .ag-body-horizontal-scroll-viewport::-webkit-scrollbar {
+    height: 6px; /* Adjust thickness */
+    border-radius: 5px;
+  }
+  .ag-header-select-all {
+    margin-top: -9px !important;
+  }
+}
+.reusable-btn {
+  margin-bottom: 0px;
+  background-color: #1d4380;
+  color: white;
+  // font-family: Work Sans;
+  font-size: 14px;
+  padding: 4px 22px;
+  border-radius: 5px;
+}
+.cursor-pointer {
+  cursor: pointer;
+}

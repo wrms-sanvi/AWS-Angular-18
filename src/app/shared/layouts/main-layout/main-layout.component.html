@@ -1,0 +1,16 @@
+<div class="page">
+  <app-header></app-header>
+  <app-sidebar appHoverEffectSidebar></app-sidebar>
+  <!-- <app-sidemenu appHoverEffectSidebar></app-sidemenu> -->
+  <!-- Start::app-content -->
+  <div class="main-content app-content" (click)="clickOnBody()">
+    <div [class]="layoutClass">
+      <app-page-header></app-page-header>
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+  <app-footer></app-footer>
+  <!-- End::app-content -->
+</div>
+<app-tap-to-top></app-tap-to-top>
+<div id="responsive-overlay"></div>

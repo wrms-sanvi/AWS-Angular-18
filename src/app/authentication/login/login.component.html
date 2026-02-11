@@ -1,0 +1,99 @@
+<div class="bg-content bg-login" (keydown.enter)="Login()">
+  <div
+    class="row justify-content-center align-items-center authentication authentication-basic h-100 bg-content"
+  >
+    <div class="">
+      <div class="card custom-card">
+        <div class="card-body p-5 pt-3">
+          <div class="d-flex justify-content-center mb-3">
+            <img
+              src="assets/images/wrms/wrms_logo.png"
+              alt="Ingen_LOGO"
+              class="h-50 w-50"
+            />
+          </div>
+          <p class="h4 mb-3 fw-medium text-center">CropSecure</p>
+
+          <form
+            [formGroup]="loginForm"
+            (ngSubmit)="Login()"
+            (keydown.enter)="Login()"
+          >
+            <div class="text-danger mb-2">{{ error }}</div>
+
+            <div class="mb-3">
+              <label for="signin-groupId" class="form-label text-default"
+                >Group ID</label
+              >
+              <div class="input-group">
+                <span class="input-group-text"
+                  ><i class="fa fa-users"></i
+                ></span>
+                <input
+                  id="signin-groupId"
+                  type="text"
+                  class="form-control"
+                  placeholder="GroupID"
+                  formControlName="ID"
+                />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="signin-username" class="form-label text-default"
+                >Username</label
+              >
+              <div class="input-group">
+                <span class="input-group-text"><i class="fa fa-user"></i></span>
+                <input
+                  id="signin-username"
+                  type="text"
+                  class="form-control"
+                  placeholder="Username"
+                  autocomplete="username"
+                  formControlName="username"
+                />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="signin-password" class="form-label text-default"
+                >Password</label
+              >
+              <div class="input-group">
+                <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                <input
+                  id="signin-password"
+                  [type]="showPassword ? 'text' : 'password'"
+                  class="form-control"
+                  placeholder="Password"
+                  autocomplete="current-password"
+                  formControlName="password"
+                />
+                <button
+                  class="btn btn-light"
+                  type="button"
+                  (click)="toggleVisibility()"
+                  style="border: 1px solid #ced4da"
+                >
+                  <i [ngClass]="toggleClass"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="">
+              <button
+                type="submit"
+                class="btn custom-btn"
+                [disabled]="loginForm.invalid || isLoading()"
+              >
+                <span *ngIf="isLoading()" class="spinner"></span>
+                <span *ngIf="!isLoading()">Login</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

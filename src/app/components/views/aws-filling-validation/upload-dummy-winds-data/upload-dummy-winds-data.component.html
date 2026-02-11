@@ -1,0 +1,13 @@
+<app-collapse-wrapper #accordionCollapseWrapper>
+  <filter-form
+    #dynamicForm
+    [dynamicFields]="filterFields()"
+    (formSubmit)="onFormSubmit($event)"
+    [buttonName]="submit_button()"
+  ></filter-form>
+</app-collapse-wrapper>
+<!-- Table for data -->
+@if(state().requestData?.length > 0) {
+<app-advanced-grid [rowData]="state().requestData" [config]="gridConfig()">
+</app-advanced-grid>
+}
